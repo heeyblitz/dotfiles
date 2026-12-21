@@ -1,0 +1,23 @@
+# Solo para shells interactivos
+case $- in *i*) ;; *) return ;; esac
+
+# Entorno y aliases
+. ~/.config/shell/env.sh
+. ~/.config/shell/aliases.sh
+
+# Historial
+HISTSIZE=50000
+HISTFILESIZE=50000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend
+
+# Herramientas
+eval "$(rbenv init - --no-rehash bash)"
+eval "$(fzf --bash)"
+
+# Prompt de bashbunni: hora, carpeta, rama
+__git_branch() {
+  local b
+  b=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) && printf ' (%s)' "$b"
+}
+PS1='\[\e[38;5;115m\]\t\[\e[0m\] \[\e[38;5;117m\]\w\[\e[0m\]\[\e[38;5;219m\]$(__git_branch) →\[\e[0m\] '

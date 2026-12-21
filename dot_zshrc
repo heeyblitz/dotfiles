@@ -1,0 +1,27 @@
+# Entorno y aliases
+source ~/.config/shell/env.sh
+source ~/.config/shell/aliases.sh
+typeset -U path  # sin duplicados en PATH
+
+# Historial
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+
+# Completado
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# Herramientas
+eval "$(rbenv init - --no-rehash zsh)"
+source <(fzf --zsh)
+
+# Prompt de bashbunni: hora, carpeta, rama
+autoload -Uz vcs_info
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats ' (%b)'
+zstyle ':vcs_info:git:*' actionformats ' (%b|%a)'
+precmd() { vcs_info }
+setopt PROMPT_SUBST
+PROMPT='%F{#87d7af}%*%f %F{#87d7ff}%~%f%F{#ffafff}${vcs_info_msg_0_} →%f '

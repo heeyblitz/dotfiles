@@ -1,0 +1,9 @@
+**/.DS_Store
+.secrets.sh
+.ssh
+.aws
+.config/github-copilot
+.config/raycast
+.config/tmux/plugins
+config-backup-*
+*.zip
