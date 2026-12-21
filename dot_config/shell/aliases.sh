@@ -12,5 +12,13 @@ alias latest="git describe --tags --abbrev=0"
 # Tmux: ta <nombre> entra a la sesión o la crea
 alias ta="tmux new -A -s"
 
-# Buscar archivos con preview y abrirlos en nvim
-alias fz='nvim $(fzf -m --preview="bat --color=always {}")'
+# Emacs: e abre en la terminal, em en una ventana
+alias e="emacsclient -t"
+alias em="emacsclient -c -n"
+
+# Buscar archivos con preview y abrirlos en Emacs
+fz() {
+  local files
+  files=$(fzf -m --preview="bat --color=always {}") || return
+  printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 -o emacsclient -t
+}

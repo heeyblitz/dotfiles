@@ -1,7 +1,13 @@
 # Entorno compartido por zsh y bash
 
-export EDITOR="nvim"
-export VISUAL="nvim"
+# Emacs en la terminal; si el servidor no está corriendo, lo arranca
+export EDITOR="emacsclient -t"
+export VISUAL="emacsclient -t"
+export ALTERNATE_EDITOR=""
+case ":$PATH:" in
+  *":$HOME/.config/emacs/bin:"*) ;;
+  *) export PATH="$PATH:$HOME/.config/emacs/bin" ;;
+esac
 
 # Android y Java
 export ANDROID_HOME="$HOME/Library/Android/sdk"
@@ -16,10 +22,7 @@ export NVM_DIR="$HOME/.nvm"
 # Usa la versión default al instante; nvm completo se carga la primera vez que lo llamas
 if [ -r "$NVM_DIR/alias/default" ]; then
   _node_bin=$(ls -d "$NVM_DIR/versions/node/v$(cat "$NVM_DIR/alias/default")".*/bin 2>/dev/null | sort -V | tail -1)
-  case ":$PATH:" in
-    *":$NVM_DIR/versions/node/"*) ;;
-    *) [ -n "$_node_bin" ] && export PATH="$_node_bin:$PATH" ;;
-  esac
+  [ -n "$_node_bin" ] && export PATH="$_node_bin:$PATH"
   unset _node_bin
 fi
 nvm() {

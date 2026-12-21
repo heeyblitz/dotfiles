@@ -8,7 +8,7 @@
 - Mobile: React Native y Expo con TypeScript.
 - Web: Next.js con TypeScript.
 - Backend: SST en AWS.
-- Editor: Neovim (NvChad). Terminal: zsh y tmux.
+- Editor: Emacs (Doom, con teclas de Vim). Terminal: zsh y tmux.
 
 ## Antes de instalar o correr algo
 

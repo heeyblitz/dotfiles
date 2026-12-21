@@ -1,3 +1,5 @@
-gui:
-  editorCommand: "nvim"
-
+os:
+  edit: 'emacsclient -t {{filename}}'
+  editAtLine: 'emacsclient -t +{{line}} {{filename}}'
+  editAtLineAndWait: 'emacsclient -t +{{line}} {{filename}}'
+  editInTerminal: true
