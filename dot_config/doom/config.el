@@ -113,11 +113,14 @@
       :ni "C-s" #'save-buffer
       :n  "C-n" #'+treemacs/toggle
 
-      ;; Toggle the bottom terminal
+      ;; Toggle the bottom terminal. Terminals that don't send Option as Alt
+      ;; type "˙" for Option+h, so accept both.
       :ni "M-h" #'+vterm/toggle
+      :ni "˙"   #'+vterm/toggle
       (:after vterm
        :map vterm-mode-map
        :ni "M-h" #'+vterm/toggle
+       :ni "˙"   #'+vterm/toggle
        :i  "C-x" #'evil-normal-state)
       (:after treemacs
        :map (treemacs-mode-map evil-treemacs-state-map)
