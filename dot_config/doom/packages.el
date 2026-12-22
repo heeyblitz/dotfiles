@@ -1,4 +1,4 @@
 ;; -*- no-byte-compile: t; -*-
-;; Paquetes extra. Después de editar este archivo: doom sync
+;; Extra packages. Run doom sync after editing this file.
 
 (package! catppuccin-theme)

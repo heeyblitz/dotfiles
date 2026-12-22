@@ -1,23 +1,23 @@
-# Entorno y aliases
+# Environment and aliases
 source ~/.config/shell/env.sh
 source ~/.config/shell/aliases.sh
-typeset -U path  # sin duplicados en PATH
+typeset -U path  # no duplicates in PATH
 
-# Historial
+# History
 HISTSIZE=50000
 SAVEHIST=50000
 setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
 
-# Completado
+# Completion
 autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
-# Herramientas
+# Tools
 eval "$(rbenv init - --no-rehash zsh)"
 source <(fzf --zsh)
 
-# Prompt de bashbunni: hora, carpeta, rama
+# bashbunni's prompt: time, directory, branch
 autoload -Uz vcs_info
 zstyle ':vcs_info:*' enable git
 zstyle ':vcs_info:git:*' formats ' (%b)'
@@ -26,6 +26,6 @@ precmd() { vcs_info }
 setopt PROMPT_SUBST
 PROMPT='%F{#87d7af}%*%f %F{#87d7ff}%~%f%F{#ffafff}${vcs_info_msg_0_} →%f '
 
-# Sugerencias y colores al escribir, como fish (syntax-highlighting va último)
+# Fish-like suggestions and colors while typing (syntax-highlighting must be last)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

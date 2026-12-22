@@ -1,30 +1,30 @@
 ;;; init.el -*- lexical-binding: t; -*-
-;; Módulos de Doom. Después de editar este archivo: doom sync
+;; Doom modules. Run doom sync after editing this file.
 
 (doom! :completion
-       (corfu +orderless)               ; autocompletado
-       vertico                          ; buscador de archivos, comandos, texto
+       (corfu +orderless)               ; completion
+       vertico                          ; search files, commands and text
 
        :ui
        doom
        dashboard
        hl-todo
-       indent-guides                    ; líneas de indentación
+       indent-guides                    ; indentation lines
        modeline
        ophints
        (popup +defaults)
-       (smooth-scroll +interpolate)     ; scroll suave (solo en ventana)
-       tabs                             ; barra de tabs arriba
-       treemacs                         ; árbol de archivos: SPC e
+       (smooth-scroll +interpolate)     ; smooth scrolling (GUI only)
+       tabs                             ; tab bar at the top
+       treemacs                         ; file tree: SPC e
        (vc-gutter +pretty)
        vi-tilde-fringe
        workspaces
 
        :editor
-       (evil +everywhere)               ; teclas de Vim
+       (evil +everywhere)               ; Vim keys
        file-templates
        fold
-       (format +onsave)                 ; formatea al guardar
+       (format +onsave)                 ; format on save
        snippets
 
        :emacs
@@ -34,14 +34,14 @@
        vc
 
        :term
-       vterm                            ; terminal abajo: Alt+h o SPC o t
+       vterm                            ; bottom terminal: Alt+h or SPC o t
 
        :checkers
        syntax
 
        :tools
        docker
-       editorconfig                     ; respeta .editorconfig
+       editorconfig                     ; honor .editorconfig
        (eval +overlay)
        lookup
        lsp
@@ -53,14 +53,14 @@
 
        :lang
        emacs-lisp
-       (javascript +lsp +tree-sitter)   ; JS, TS, JSX y TSX
+       (javascript +lsp +tree-sitter)   ; JS, TS, JSX and TSX
        (graphql +tree-sitter)
        (json +lsp +tree-sitter)
        (lua +tree-sitter)
        markdown
        org
        sh
-       (web +lsp +tree-sitter)          ; HTML y CSS
+       (web +lsp +tree-sitter)          ; HTML and CSS
        (yaml +lsp +tree-sitter)
 
        :config

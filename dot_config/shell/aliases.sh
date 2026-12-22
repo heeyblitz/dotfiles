@@ -1,6 +1,6 @@
-# Aliases compartidos por zsh y bash
+# Aliases shared by zsh and bash
 
-# Git (de bashbunni)
+# Git (from bashbunni)
 alias g="git"
 alias gs="git status"
 alias gd="git diff"
@@ -9,14 +9,14 @@ alias gc="git commit -m"
 alias gp="git pull"
 alias latest="git describe --tags --abbrev=0"
 
-# Tmux: ta <nombre> entra a la sesión o la crea
+# Tmux: ta <name> attaches to the session or creates it
 alias ta="tmux new -A -s"
 
-# Emacs: e abre en la terminal, em en una ventana
+# Emacs: e opens in the terminal, em in a window
 alias e="emacsclient -t"
 alias em="emacsclient -c -n"
 
-# Buscar archivos con preview y abrirlos en Emacs
+# Find files with a preview and open them in Emacs
 fz() {
   local files
   files=$(fzf -m --preview="bat --color=always {}") || return

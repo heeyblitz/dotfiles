@@ -1,6 +1,6 @@
-# Entorno compartido por zsh y bash
+# Environment shared by zsh and bash
 
-# Emacs en la terminal; si el servidor no está corriendo, lo arranca
+# Emacs in the terminal; starts the server if it isn't running
 export EDITOR="emacsclient -t"
 export VISUAL="emacsclient -t"
 export ALTERNATE_EDITOR=""
@@ -9,7 +9,7 @@ case ":$PATH:" in
   *) export PATH="$PATH:$HOME/.config/emacs/bin" ;;
 esac
 
-# Android y Java
+# Android and Java
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
 case ":$PATH:" in
@@ -19,7 +19,7 @@ esac
 
 # Node
 export NVM_DIR="$HOME/.nvm"
-# Usa la versión default al instante; nvm completo se carga la primera vez que lo llamas
+# Use the default version right away; full nvm loads the first time you call it
 if [ -r "$NVM_DIR/alias/default" ]; then
   _node_bin=$(ls -d "$NVM_DIR/versions/node/v$(cat "$NVM_DIR/alias/default")".*/bin 2>/dev/null | sort -V | tail -1)
   [ -n "$_node_bin" ] && export PATH="$_node_bin:$PATH"
@@ -31,5 +31,5 @@ nvm() {
   nvm "$@"
 }
 
-# Credenciales: fuera de los dotfiles, nunca en git
+# Credentials: kept out of the dotfiles, never in git
 [ -r "$HOME/.secrets.sh" ] && . "$HOME/.secrets.sh"

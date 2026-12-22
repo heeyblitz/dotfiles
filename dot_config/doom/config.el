@@ -1,6 +1,6 @@
 ;;; config.el -*- lexical-binding: t; -*-
 
-;;; Apariencia (de bashbunni: Catppuccin Mocha con transparencia)
+;;; Appearance (from bashbunni: Catppuccin Mocha with transparency)
 (setq catppuccin-flavor 'mocha
       doom-theme 'catppuccin
       doom-font (font-spec :family "Hack Nerd Font" :size 14)
@@ -11,16 +11,16 @@
 (setq org-directory "~/org/"
       vterm-always-compile-module t)
 
-;; 2 espacios por defecto; .editorconfig del proyecto tiene prioridad
+;; 2 spaces by default; the project's .editorconfig takes precedence
 (setq-default tab-width 2)
 (setq js-indent-level 2
       typescript-ts-mode-indent-offset 2
       css-indent-offset 2)
 
-;;; Formato al guardar
-;; Biome si el proyecto lo usa; si no, Prettier. Sin config, no toca el archivo.
+;;; Format on save
+;; Biome if the project uses it, otherwise Prettier. No config, no formatting.
 (defun +my/project-has-p (&rest files)
-  "Devuelve la carpeta superior más cercana que tenga alguno de FILES."
+  "Return the closest parent directory containing any of FILES."
   (locate-dominating-file
    default-directory
    (lambda (dir) (seq-some (lambda (f) (file-exists-p (expand-file-name f dir))) files))))
@@ -47,7 +47,7 @@
 
 (add-hook! 'apheleia-inhibit-functions
   (defun +my/no-formatter-config-p ()
-    "Evita formatear proyectos sin config de Biome o Prettier."
+    "Skip formatting in projects without a Biome or Prettier config."
     (not (or (+my/biome-p) (+my/prettier-p)))))
 
 (add-hook! '(js-mode-hook js-ts-mode-hook typescript-ts-mode-hook tsx-ts-mode-hook
@@ -57,9 +57,9 @@
       (setq-local apheleia-formatter 'biome))))
 
 ;;; TypeScript
-;; TypeScript 7 trae su propio servidor; con 6 o anterior se usa ts-ls.
+;; TypeScript 7 ships its own language server; 6 and earlier use ts-ls.
 (defun +my/ts7-bin ()
-  "Ruta al tsc del proyecto si es TypeScript 7 o superior."
+  "Return the path to the project's tsc if it is TypeScript 7 or later."
   (when-let* ((root (locate-dominating-file
                      (or buffer-file-name default-directory)
                      "node_modules/typescript/package.json"))
@@ -71,7 +71,7 @@
     (expand-file-name ".bin/tsc" dir)))
 
 (after! lsp-mode
-  (setq lsp-eslint-enable nil)          ; ESLint va por flycheck, más abajo
+  (setq lsp-eslint-enable nil)          ; ESLint runs through flycheck, see below
   (lsp-register-client
    (make-lsp-client
     :server-id 'ts7
@@ -81,13 +81,13 @@
     :activation-fn (lambda (file &rest _)
                      (and (string-match-p "\\.[cm]?[jt]sx?\\'" file)
                           (+my/ts7-bin)))))
-  ;; Tailwind convive con el servidor de TypeScript
+  ;; Tailwind runs alongside the TypeScript server
   (setq lsp-tailwindcss-add-on-mode t
         lsp-tailwindcss-server-path (or (executable-find "tailwindcss-language-server") "")
         lsp-tailwindcss-major-modes '(web-mode html-mode css-mode css-ts-mode
                                       js-ts-mode tsx-ts-mode)))
 
-;;; ESLint: usa la versión y la config del proyecto
+;;; ESLint: use the project's version and config
 (add-hook! '(js-mode-hook js-ts-mode-hook typescript-ts-mode-hook tsx-ts-mode-hook)
   (defun +my/use-project-eslint-h ()
     (when-let* ((root (locate-dominating-file default-directory "node_modules/.bin/eslint")))
@@ -97,8 +97,9 @@
 (after! lsp-diagnostics
   (lsp-diagnostics-flycheck-enable)
   (flycheck-add-next-checker 'lsp 'javascript-eslint))
-;;; Atajos de tu nvim (NvChad y Snacks)
-(map! ;; Moverse entre paneles: árbol, código, terminal
+
+;;; Keybindings carried over from nvim (NvChad and Snacks)
+(map! ;; Move between panes: tree, code, terminal
       :n "C-h" #'evil-window-left
       :n "C-j" #'evil-window-down
       :n "C-k" #'evil-window-up
@@ -112,7 +113,7 @@
       :ni "C-s" #'save-buffer
       :n  "C-n" #'+treemacs/toggle
 
-      ;; Terminal abajo: abre y cierra
+      ;; Toggle the bottom terminal
       :ni "M-h" #'+vterm/toggle
       (:after vterm
        :map vterm-mode-map
@@ -127,14 +128,14 @@
        "C-n" #'+treemacs/toggle)
 
       :leader
-      :desc "Árbol de archivos" "e" #'+treemacs/toggle
+      :desc "File tree" "e" #'+treemacs/toggle
       (:prefix "f"
-       :desc "Buscar archivo"          "f" #'projectile-find-file
-       :desc "Buscar texto"            "w" #'+default/search-project
-       :desc "Archivos abiertos"       "b" #'switch-to-buffer
-       :desc "Recientes"               "o" #'recentf-open-files
-       :desc "Buscar en este archivo"  "z" #'consult-line))
+       :desc "Find file"            "f" #'projectile-find-file
+       :desc "Search text"          "w" #'+default/search-project
+       :desc "Open buffers"         "b" #'switch-to-buffer
+       :desc "Recent files"         "o" #'recentf-open-files
+       :desc "Search in this file"  "z" #'consult-line))
 
-;; jk sale del modo de escritura, como en tu nvim
+;; jk leaves insert mode, as in nvim
 (setq evil-escape-key-sequence "jk"
       evil-escape-delay 0.2)

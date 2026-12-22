@@ -1,21 +1,21 @@
-# Solo para shells interactivos
+# Interactive shells only
 case $- in *i*) ;; *) return ;; esac
 
-# Entorno y aliases
+# Environment and aliases
 . ~/.config/shell/env.sh
 . ~/.config/shell/aliases.sh
 
-# Historial
+# History
 HISTSIZE=50000
 HISTFILESIZE=50000
 HISTCONTROL=ignoreboth:erasedups
 shopt -s histappend
 
-# Herramientas
+# Tools
 eval "$(rbenv init - --no-rehash bash)"
 eval "$(fzf --bash)"
 
-# Prompt de bashbunni: hora, carpeta, rama
+# bashbunni's prompt: time, directory, branch
 __git_branch() {
   local b
   b=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) && printf ' (%s)' "$b"

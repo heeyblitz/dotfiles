@@ -1,35 +1,36 @@
-# Preferencias globales
+# Global preferences
 
-- Responde en español. Código, nombres y commits en inglés, salvo que el repo use otra cosa.
-- Las reglas de cada repo (CLAUDE.md, ESLint, Prettier) tienen prioridad sobre este archivo.
+- Reply to me in Spanish.
+- Write all documentation and comments in English, always. This includes config files, docstrings, READMEs, UI labels in configs and this file. Code, names and commits are in English too.
+- Each repo's rules (CLAUDE.md, ESLint, Prettier) take precedence over this file, except for the English rule above.
 
-## Stack habitual
+## Usual stack
 
-- Mobile: React Native y Expo con TypeScript.
-- Web: Next.js con TypeScript.
-- Backend: SST en AWS.
-- Editor: Emacs (Doom, con teclas de Vim). Terminal: zsh y tmux.
+- Mobile: React Native and Expo with TypeScript.
+- Web: Next.js with TypeScript.
+- Backend: SST on AWS.
+- Editor: Emacs (Doom, with Vim keys). Terminal: zsh and tmux.
 
-## Antes de instalar o correr algo
+## Before installing or running anything
 
-- Usa el package manager del campo `packageManager` o del lockfile. No los mezcles ni crees un segundo lockfile.
-- Revisa la versión de Node en `.nvmrc`, `.tool-versions` y `engines`. Si se contradicen, avísame.
-- No agregues dependencias sin preguntarme.
+- Use the package manager from the `packageManager` field or the lockfile. Don't mix them or create a second lockfile.
+- Check the Node version in `.nvmrc`, `.tool-versions` and `engines`. If they disagree, tell me.
+- Don't add dependencies without asking me.
 
-## Al editar
+## When editing
 
-- Cambia solo lo necesario. No reformatees archivos completos ni líneas ajenas a la tarea.
-- Sigue los patrones que ya existen en el repo.
-- No uses `any`, `@ts-ignore` ni `eslint-disable` para tapar un error sin explicarme por qué.
+- Change only what is needed. Don't reformat whole files or lines unrelated to the task.
+- Follow the patterns already in the repo.
+- Don't use `any`, `@ts-ignore` or `eslint-disable` to hide an error without explaining why.
 
-## Al terminar
+## When finishing
 
-- Corre lint, typecheck y tests de lo que cambiaste, si el repo los tiene.
-- Lee el script antes de correrlo: algunos `lint` incluyen `--fix` y modifican todo el repo.
-- Dime qué verificaste y qué no.
+- Run lint, typecheck and tests for what changed, if the repo has them.
+- Read a script before running it: some `lint` scripts include `--fix` and modify the whole repo.
+- Tell me what you verified and what you didn't.
 
-## Seguridad
+## Security
 
-- No muestres valores de archivos `.env`, tokens ni credenciales.
-- No hagas deploy, ni uses perfiles AWS de stage o prod, sin que lo pida en ese momento.
-- No hagas commit ni push sin que lo pida.
+- Don't show values from `.env` files, tokens or credentials.
+- Don't deploy or use the stage or prod AWS profiles unless I ask for it at that moment.
+- Don't commit or push unless I ask.
