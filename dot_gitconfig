@@ -1,3 +1,22 @@
 [user]
 	name = heeyblitz
 	email = 2249256+heeyblitz@users.noreply.github.com
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[alias]
+	st = status
+	cm = commit -m
+	p = push
+	pf = push --force-with-lease
+	wa = worktree add
+	wl = worktree list
+	wd = worktree remove
+	pretty = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential

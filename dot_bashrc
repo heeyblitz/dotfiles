@@ -4,6 +4,7 @@ case $- in *i*) ;; *) return ;; esac
 # Environment and aliases
 . ~/.config/shell/env.sh
 . ~/.config/shell/aliases.sh
+. ~/.config/shell/pomodoro.sh
 
 # History
 HISTSIZE=50000
@@ -21,3 +22,6 @@ __git_branch() {
   b=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) && printf ' (%s)' "$b"
 }
 PS1='\[\e[38;5;115m\]\t\[\e[0m\] \[\e[38;5;117m\]\w\[\e[0m\]\[\e[38;5;219m\]$(__git_branch) →\[\e[0m\] '
+
+# Greeting, only in top-level shells
+[ "$SHLVL" = 1 ] && [ -t 1 ] && lolcat ~/.config/shell/banner

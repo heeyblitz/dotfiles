@@ -1,6 +1,7 @@
 # Environment and aliases
 source ~/.config/shell/env.sh
 source ~/.config/shell/aliases.sh
+source ~/.config/shell/pomodoro.sh
 typeset -U path  # no duplicates in PATH
 
 # History
@@ -25,6 +26,9 @@ zstyle ':vcs_info:git:*' actionformats ' (%b|%a)'
 precmd() { vcs_info }
 setopt PROMPT_SUBST
 PROMPT='%F{#87d7af}%*%f %F{#87d7ff}%~%f%F{#ffafff}${vcs_info_msg_0_} →%f '
+
+# Greeting, only in top-level shells
+[ "$SHLVL" = 1 ] && [ -t 1 ] && lolcat ~/.config/shell/banner
 
 # Fish-like suggestions and colors while typing (syntax-highlighting must be last)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
