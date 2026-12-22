@@ -13,7 +13,7 @@
        modeline
        ophints
        (popup +defaults)
-       (smooth-scroll +interpolate)     ; smooth scrolling (GUI only)
+       smooth-scroll     ; smooth scrolling (GUI only)
        treemacs                         ; file tree: SPC e
        (vc-gutter +pretty)
        vi-tilde-fringe
