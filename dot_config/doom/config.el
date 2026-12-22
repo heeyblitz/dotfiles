@@ -97,3 +97,44 @@
 (after! lsp-diagnostics
   (lsp-diagnostics-flycheck-enable)
   (flycheck-add-next-checker 'lsp 'javascript-eslint))
+;;; Atajos de tu nvim (NvChad y Snacks)
+(map! ;; Moverse entre paneles: árbol, código, terminal
+      :n "C-h" #'evil-window-left
+      :n "C-j" #'evil-window-down
+      :n "C-k" #'evil-window-up
+      :n "C-l" #'evil-window-right
+
+      ;; Tabs
+      :n "TAB"       #'centaur-tabs-forward
+      :n [tab]       #'centaur-tabs-forward
+      :n [backtab]   #'centaur-tabs-backward
+
+      :ni "C-s" #'save-buffer
+      :n  "C-n" #'+treemacs/toggle
+
+      ;; Terminal abajo: abre y cierra
+      :ni "M-h" #'+vterm/toggle
+      (:after vterm
+       :map vterm-mode-map
+       :ni "M-h" #'+vterm/toggle
+       :i  "C-x" #'evil-normal-state)
+      (:after treemacs
+       :map (treemacs-mode-map evil-treemacs-state-map)
+       "C-h" #'evil-window-left
+       "C-j" #'evil-window-down
+       "C-k" #'evil-window-up
+       "C-l" #'evil-window-right
+       "C-n" #'+treemacs/toggle)
+
+      :leader
+      :desc "Árbol de archivos" "e" #'+treemacs/toggle
+      (:prefix "f"
+       :desc "Buscar archivo"          "f" #'projectile-find-file
+       :desc "Buscar texto"            "w" #'+default/search-project
+       :desc "Archivos abiertos"       "b" #'switch-to-buffer
+       :desc "Recientes"               "o" #'recentf-open-files
+       :desc "Buscar en este archivo"  "z" #'consult-line))
+
+;; jk sale del modo de escritura, como en tu nvim
+(setq evil-escape-key-sequence "jk"
+      evil-escape-delay 0.2)

@@ -9,10 +9,13 @@
        doom
        dashboard
        hl-todo
+       indent-guides                    ; líneas de indentación
        modeline
        ophints
        (popup +defaults)
-       treemacs                         ; árbol de archivos: SPC o p
+       (smooth-scroll +interpolate)     ; scroll suave (solo en ventana)
+       tabs                             ; barra de tabs arriba
+       treemacs                         ; árbol de archivos: SPC e
        (vc-gutter +pretty)
        vi-tilde-fringe
        workspaces
@@ -31,7 +34,7 @@
        vc
 
        :term
-       vterm                            ; terminal: SPC o t
+       vterm                            ; terminal abajo: Alt+h o SPC o t
 
        :checkers
        syntax
