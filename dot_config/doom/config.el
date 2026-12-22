@@ -157,3 +157,11 @@
     (defun +tty-reset-cursor-h (terminal)
       (when (eq (terminal-live-p terminal) t)
         (send-string-to-terminal "\e[0 q" terminal)))))
+
+;; Yank and paste through the macOS clipboard in the terminal too
+(use-package! xclip
+  :hook (tty-setup . xclip-mode))
+
+;; Show errors soon after typing stops (Doom waits 1s)
+(after! flycheck
+  (setq flycheck-idle-change-delay 0.3))
