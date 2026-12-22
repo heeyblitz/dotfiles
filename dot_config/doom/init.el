@@ -14,7 +14,6 @@
        ophints
        (popup +defaults)
        (smooth-scroll +interpolate)     ; smooth scrolling (GUI only)
-       tabs                             ; tab bar at the top
        treemacs                         ; file tree: SPC e
        (vc-gutter +pretty)
        vi-tilde-fringe

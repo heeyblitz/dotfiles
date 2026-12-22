@@ -105,10 +105,10 @@
       :n "C-k" #'evil-window-up
       :n "C-l" #'evil-window-right
 
-      ;; Tabs
-      :n "TAB"       #'centaur-tabs-forward
-      :n [tab]       #'centaur-tabs-forward
-      :n [backtab]   #'centaur-tabs-backward
+      ;; Cycle through open files
+      :n "TAB"       #'next-buffer
+      :n [tab]       #'next-buffer
+      :n [backtab]   #'previous-buffer
 
       :ni "C-s" #'save-buffer
       :n  "C-n" #'+treemacs/toggle
