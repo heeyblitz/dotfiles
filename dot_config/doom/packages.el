@@ -2,3 +2,6 @@
 ;; Extra packages. Run doom sync after editing this file.
 
 (package! catppuccin-theme)
+
+;; Change the cursor shape in the terminal (same pin as Doom's :os tty module)
+(package! evil-terminal-cursor-changer :pin "5557d7e5c011962a06663924a26ca36af1ad5f84")

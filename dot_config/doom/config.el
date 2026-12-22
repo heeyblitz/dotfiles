@@ -139,3 +139,18 @@
 ;; jk leaves insert mode, as in nvim
 (setq evil-escape-key-sequence "jk"
       evil-escape-delay 0.2)
+
+;; Cursor shape per mode: block in normal, bar in insert, underline in visual
+(setq evil-normal-state-cursor 'box
+      evil-insert-state-cursor 'bar
+      evil-visual-state-cursor 'hbar)
+(use-package! evil-terminal-cursor-changer
+  :hook (tty-setup . evil-terminal-cursor-changer-activate)
+  :init
+  ;; Detection reads the server's environment, not the client's, so skip it
+  (setq evil-terminal-cursor-changer-term-type-override 'xterm)
+  ;; Give the shell its default cursor back when the client closes
+  (add-hook! 'delete-terminal-functions
+    (defun +tty-reset-cursor-h (terminal)
+      (when (eq (terminal-live-p terminal) t)
+        (send-string-to-terminal "\e[0 q" terminal)))))
