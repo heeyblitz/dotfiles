@@ -165,3 +165,6 @@
 ;; Show errors soon after typing stops (Doom waits 1s)
 (after! flycheck
   (setq flycheck-idle-change-delay 0.3))
+
+;; Show terminal output right away (vterm waits 0.1s by default)
+(setq vterm-timer-delay 0.01)
