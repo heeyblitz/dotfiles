@@ -181,3 +181,6 @@
     (message "Ignored repeat count %d" evil-insert-count)
     (setq evil-insert-count nil)))
 (advice-add 'evil-cleanup-insert-state :before #'+my/cap-insert-count-a)
+
+;; Mouse in the terminal: scroll and click in Emacs instead of tmux copy mode
+(add-hook 'tty-setup-hook #'xterm-mouse-mode)
