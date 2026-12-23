@@ -22,3 +22,6 @@ fz() {
   files=$(fzf -m --preview="bat --color=always {}") || return
   printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 -o emacsclient -t
 }
+
+# Parallel agents, one git worktree each
+alias wm='workmux'
