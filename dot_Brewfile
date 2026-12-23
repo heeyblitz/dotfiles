@@ -1,4 +1,6 @@
 tap "jesseduffield/lazygit"
+# Spell checker with better logic than ispell
+brew "aspell"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Manage your dotfiles across multiple diverse machines, securely
@@ -63,6 +65,8 @@ cask "font-hack-nerd-font"
 cask "font-meslo-lg-nerd-font"
 # Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
+# Terminus patched with Nerd Fonts developer icons
+cask "font-terminess-ttf-nerd-font"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
 # Keyboard customiser
@@ -74,4 +78,9 @@ cask "raycast"
 # OpenJDK distribution from Azul
 cask "zulu@17"
 npm "@anthropic-ai/claude-code"
-npm "corepack"
+npm "@tailwindcss/language-server"
+npm "dockerfile-language-server-nodejs"
+npm "typescript-language-server"
+npm "typescript"
+npm "vscode-langservers-extracted"
+npm "yaml-language-server"

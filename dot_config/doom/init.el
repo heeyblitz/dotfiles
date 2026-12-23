@@ -2,7 +2,7 @@
 ;; Doom modules. Run doom sync after editing this file.
 
 (doom! :completion
-       (corfu +orderless)               ; completion
+       company                           ; completion while typing
        vertico                          ; search files, commands and text
 
        :ui
@@ -37,6 +37,7 @@
 
        :checkers
        syntax
+       (spell +aspell +everywhere)      ; prose and comments
 
        :tools
        docker

@@ -3,9 +3,10 @@
 ;;; Appearance (from bashbunni: Catppuccin Mocha with transparency)
 (setq catppuccin-flavor 'mocha
       doom-theme 'catppuccin
-      doom-font (font-spec :family "Hack Nerd Font" :size 14)
+      doom-font (font-spec :family "Terminess Nerd Font" :size 17 :weight 'medium)
+      doom-variable-pitch-font (font-spec :family "Terminess Nerd Font" :size 17)
       display-line-numbers-type t)
-(add-to-list 'default-frame-alist '(alpha . (92 . 92)))
+(add-to-list 'default-frame-alist '(alpha . (85 . 85)))
 
 ;;; General
 (setq org-directory "~/org/"
@@ -240,3 +241,10 @@ With FORCE, the unsaved changes in BUFFERS are discarded, as in Vim."
       (+my/close-client (doom-buffer-list) force)
     (funcall fn force)))
 (advice-add 'evil-quit-all :around #'+my/evil-quit-all-a)
+
+;; Completion popup: show it quickly (Doom waits 0.4s on macOS)
+(after! company
+  (setq company-idle-delay 0.15))
+
+;; Spell checking in English
+(setq ispell-dictionary "en_US")
