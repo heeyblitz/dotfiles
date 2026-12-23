@@ -1,0 +1,12 @@
+# Same look as kitty: Catppuccin Mocha and Terminess
+theme = Catppuccin Mocha
+font-family = Terminess Nerd Font Mono
+font-size = 16
+window-padding-x = 5
+window-padding-y = 5
+
+# Active split border, same as active_border_color in kitty
+split-divider-color = #8839ef
+
+# Keep the cursor shape set by the shell and Emacs
+shell-integration-features = no-cursor
