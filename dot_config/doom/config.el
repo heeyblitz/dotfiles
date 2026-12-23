@@ -184,3 +184,59 @@
 
 ;; Mouse in the terminal: scroll and click in Emacs instead of tmux copy mode
 (add-hook 'tty-setup-hook #'xterm-mouse-mode)
+;; Emacs 30.1 can crash here if the mouse moves while a client is closing. This
+;; only draws hover highlights, so skip it.
+(advice-add 'display--update-for-mouse-movement :override #'ignore)
+
+;; Closing a client kills its workspace's buffers. By then the client can no
+;; longer answer "modified; kill anyway?", which blocks the whole server, so
+;; keep files with unsaved changes open instead of asking.
+(defun +my/keep-unsaved-buffers-a (fn &rest args)
+  "Call FN with ARGS without killing buffers that have unsaved changes."
+  (let ((kill-buffer-query-functions
+         (cons (lambda () (not (and buffer-file-name (buffer-modified-p))))
+               kill-buffer-query-functions)))
+    (apply fn args)))
+(advice-add '+workspaces-delete-associated-workspace-h
+            :around #'+my/keep-unsaved-buffers-a)
+
+;; In the terminal, make :q and :qa close this client as Vim would. By default
+;; they fall through to killing the whole server, behind a prompt that may not
+;; be visible.
+(defun +my/close-client (buffers force)
+  "Close this terminal client. BUFFERS with changes block it unless FORCE.
+With FORCE, the unsaved changes in BUFFERS are discarded, as in Vim."
+  (let ((unsaved (seq-filter (lambda (b) (and (buffer-file-name b)
+                                              (buffer-modified-p b)))
+                             buffers)))
+    (if (and unsaved (not force))
+        (user-error "Unsaved changes in %s (:w saves, add ! to discard)"
+                    (mapconcat #'buffer-name unsaved ", "))
+      (dolist (buffer unsaved)
+        (with-current-buffer buffer
+          (if (file-exists-p buffer-file-name)
+              (revert-buffer t t)
+            (set-buffer-modified-p nil)
+            (kill-buffer))))
+      (delete-frame nil t))))
+
+(defun +my/terminal-client-p ()
+  "Return non-nil in a frame opened by emacsclient -t."
+  (and (frame-parameter nil 'client) (not (display-graphic-p))))
+
+(defun +my/evil-quit-a (fn &optional force)
+  "Close the client when quitting its last window; otherwise call FN."
+  (if (and (+my/terminal-client-p)
+           (<= (length (seq-remove (lambda (w) (window-parameter w 'no-other-window))
+                                   (window-list nil 'no-minibuf)))
+               1))
+      (+my/close-client (list (current-buffer)) force)
+    (funcall fn force)))
+(advice-add 'evil-quit :around #'+my/evil-quit-a)
+
+(defun +my/evil-quit-all-a (fn &optional force)
+  "Close only this client; otherwise call FN."
+  (if (+my/terminal-client-p)
+      (+my/close-client (doom-buffer-list) force)
+    (funcall fn force)))
+(advice-add 'evil-quit-all :around #'+my/evil-quit-all-a)
