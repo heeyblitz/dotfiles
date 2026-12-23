@@ -1,0 +1,9 @@
+# Defaults for every project. A .workmux.yaml in a repo overrides them.
+nerdfont: true
+agent: claude
+
+# Claude on the left, a free shell on the right
+panes:
+  - command: <agent>
+    focus: true
+  - split: horizontal
