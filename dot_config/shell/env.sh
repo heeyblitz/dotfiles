@@ -33,3 +33,6 @@ nvm() {
 
 # Credentials: kept out of the dotfiles, never in git
 [ -r "$HOME/.secrets.sh" ] && . "$HOME/.secrets.sh"
+
+# Only use the Claude plan: with this key set, tools bill the API per use
+unset ANTHROPIC_API_KEY
