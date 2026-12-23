@@ -168,3 +168,16 @@
 
 ;; Show terminal output right away (vterm waits 0.1s by default)
 (setq vterm-timer-delay 0.01)
+
+;; Don't watch every folder of a project: in React Native apps that means
+;; thousands of Pods folders. tsserver already watches the files it needs.
+(setq lsp-enable-file-watchers nil)
+
+;; A stray number before an insert (11111i) repeats the text that many times and
+;; freezes Emacs. Ignore counts nobody types on purpose.
+(defun +my/cap-insert-count-a (&rest _)
+  "Drop an accidental, huge repeat count when leaving insert state."
+  (when (and (integerp evil-insert-count) (> evil-insert-count 200))
+    (message "Ignored repeat count %d" evil-insert-count)
+    (setq evil-insert-count nil)))
+(advice-add 'evil-cleanup-insert-state :before #'+my/cap-insert-count-a)
