@@ -24,4 +24,3 @@
     { "action": "shell", "resource": "git log *", "effect": "allow" }
   ]
 }
-usa 
