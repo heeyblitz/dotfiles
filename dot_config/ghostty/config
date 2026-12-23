@@ -2,8 +2,19 @@
 theme = Catppuccin Mocha
 font-family = Terminess Nerd Font Mono
 font-size = 16
-window-padding-x = 5
-window-padding-y = 5
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+
+# Transparency with blur, also behind apps that paint their own background
+# (Emacs, tmux). Needs a full restart of Ghostty.
+background-opacity = 0.85
+background-opacity-cells = true
+background-blur = 20
+macos-titlebar-style = transparent
+
+# Hide the mouse pointer while typing
+mouse-hide-while-typing = true
 
 # Active split border, same as active_border_color in kitty
 split-divider-color = #8839ef
