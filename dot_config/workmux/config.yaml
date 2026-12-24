@@ -2,8 +2,18 @@
 nerdfont: true
 agent: claude
 
-# Claude on the left, a free shell on the right
+# Emacs on the left, Claude on the right, a free shell below Emacs
 panes:
+  - command: emacsclient -t .
   - command: <agent>
+    split: horizontal
+    percentage: 40
     focus: true
-  - split: horizontal
+  - split: vertical
+    target: 0
+    percentage: 25
+
+sidebar:
+  position: left
+  width: 40
+  layout: tiles
