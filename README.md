@@ -4,7 +4,7 @@ My macOS setup for web and mobile development, managed with [chezmoi](https://ww
 
 - **Editor:** Doom Emacs with Vim keys, set up for TypeScript, ESLint, Prettier, Biome and Tailwind CSS. A Neovim (NvChad) config is included too.
 - **Shell:** zsh and bash with shared aliases and a minimal prompt inspired by [bashbunni](https://github.com/bashbunni/dotfiles).
-- **Terminal:** kitty and tmux.
+- **Terminals:** Ghostty and kitty, both with Catppuccin Mocha and Terminess Nerd Font, plus tmux.
 - **Tools:** lazygit, Karabiner-Elements and a Brewfile with my packages and apps.
 
 Secrets are kept out of this repo.
